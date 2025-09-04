@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebApp IA per la Didattica</title>
+  <style>
+    :root{
+      --bg1:#ff6b6b; /* rosso corallo */
+      --bg2:#f7d23e; /* giallo vivo */
+      --bg3:#ff9f43; /* arancione */
+      --card:#ffffff;
+      --text:#1f2937; /* gray-800 */
+      --muted:#4b5563; /* gray-600 */
+      --shadow:0 15px 40px rgba(0,0,0,.15);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2) 40%, var(--bg3));
+      background-attachment: fixed;
+    }
+    .wrapper{min-height:100%; padding:24px}
+    .nav{
+      display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:0 auto 32px; max-width:1100px;
+    }
+    .btn{
+      appearance:none; border:0; padding:10px 16px; border-radius:999px; background:#fff; color:var(--text);
+      font-weight:700; box-shadow: var(--shadow); cursor:pointer; transition: transform .08s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); }
+    .btn:active{ transform: translateY(0); }
+    .btn[aria-current="page"]{ background: #fef3c7; /* amber-100 */ }
+    .btn:focus{ outline: 3px solid rgba(255,255,255,.9); outline-offset:2px }
+
+    .card{
+      background:var(--card); max-width:900px; margin:0 auto; padding:28px; border-radius:var(--radius); box-shadow: var(--shadow);
+      backdrop-filter:saturate(1.2) blur(2px);
+    }
+
+    h1{margin:0 0 12px; font-size: clamp(1.4rem, 2.2vw + .6rem, 2rem)}
+    p{line-height:1.65; font-size:1.05rem}
+    .lead{color:var(--muted)}
+
+    .fade-enter{opacity:0; transform: translateY(14px)}
+    .fade-enter.fade-enter-active{opacity:1; transform: translateY(0); transition: opacity .35s ease, transform .35s ease}
+
+    .footer{max-width:900px; margin:18px auto 0; text-align:center; color:#111827; font-size:.9rem; font-weight:600}
+
+    @media (prefers-reduced-motion: reduce){
+      .btn{transition:none}
+      .fade-enter{opacity:1; transform:none}
+      .fade-enter.fade-enter-active{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <!-- MENU: bottoni arrotondati -->
+    <nav class="nav" aria-label="Sezioni della webapp">
+      <button class="btn" data-target="home" aria-current="page">Home</button>
+      <button class="btn" data-target="funzionamento">Funzionamento</button>
+      <button class="btn" data-target="rischi">Rischi</button>
+      <button class="btn" data-target="costi">Costi</button>
+      <button class="btn" data-target="primaria">Scuola primaria</button>
+      <button class="btn" data-target="secondaria">Scuola secondaria</button>
+      <button class="btn" data-target="medica">Ricerca medica</button>
+    </nav>
+
+    <!-- CONTENUTO -->
+    <section id="content" class="card" aria-live="polite" aria-atomic="true">
+      <h1 id="title">Benvenuti nella WebApp sull'IA in Didattica</h1>
+      <p class="lead">Questa piattaforma guida i docenti in formazione alla scoperta dell'intelligenza artificiale, i suoi meccanismi, rischi, costi e applicazioni nei diversi ambiti educativi e scientifici.</p>
+    </section>
+
+    <p class="footer">Suggerimento: usa i pulsanti per navigare tra le sezioni. I colori vivaci dello sfondo aiutano a mantenere alta l'attenzione.</p>
+  </main>
+
+  <script>
+    const SECTIONS = {
+      home: {
+        title: "Benvenuti nella WebApp sull'IA in Didattica",
+        body: `Questa piattaforma guida i docenti in formazione alla scoperta dell'intelligenza artificiale, i suoi meccanismi, rischi, costi e applicazioni nei diversi ambiti educativi e scientifici.`
+      },
+      funzionamento: {
+        title: "Funzionamento Generale dell'IA",
+        body: `L'intelligenza artificiale si basa su algoritmi e modelli che apprendono dai dati per riconoscere schemi e prendere decisioni. Tecniche comuni includono l'apprendimento supervisionato e non supervisionato, il reinforcement learning, le reti neurali profonde e i modelli generativi.`
+      },
+      rischi: {
+        title: "Rischi derivanti dall'utilizzo",
+        body: `Tra i rischi principali: bias e discriminazioni dovuti ai dati di addestramento, scarsa trasparenza dei modelli (black box), dipendenza tecnologica, rischi per la privacy e la sicurezza, e possibili impatti occupazionali. È fondamentale adottare pratiche di valutazione etica e governance dei dati.`
+      },
+      costi: {
+        title: "Costi",
+        body: `I costi possono includere licenze software, infrastruttura (cloud o on-premise), dispositivi per l'esecuzione locale, oltre al tempo per la progettazione didattica e la formazione di docenti e studenti. Spesso sono disponibili strumenti gratuiti o freemium utili per sperimentare.`
+      },
+      primaria: {
+        title: "Applicazioni alla Scuola Primaria",
+        body: `Esempi: tutor intelligenti per il recupero personalizzato, creazione assistita di schede didattiche e quiz, lettori ad alta voce con supporti multimodali, strumenti di accessibilità (sintesi/riconoscimento vocale) e giochi educativi adattivi.`
+      },
+      secondaria: {
+        title: "Applicazioni alla Scuola Secondaria",
+        body: `Esempi: assistenti alla scrittura e alla programmazione, analisi formativa dei progressi, generazione di simulazioni e problemi contestualizzati, feedback automatico su elaborati, supporto alla flipped classroom e alla valutazione con rubriche.`
+      },
+      medica: {
+        title: "Applicazioni nella Ricerca Medica",
+        body: `L'IA accelera l'analisi di grandi dataset clinici e di imaging, supporta la diagnosi assistita, la scoperta di farmaci (drug discovery) e la medicina personalizzata. Nella didattica, può essere usata per casi di studio basati su dati sintetici e per sviluppare pensiero critico sull'etica dei dati sanitari.`
+      }
+    };
+
+    const content = document.getElementById('content');
+    const title = document.getElementById('title');
+
+    function renderSection(key){
+      const s = SECTIONS[key];
+      if(!s) return;
+
+      // animazione semplice di entrata
+      content.classList.remove('fade-enter','fade-enter-active');
+      void content.offsetWidth; // reflow per riavviare la transizione
+      content.classList.add('fade-enter');
+      requestAnimationFrame(() => content.classList.add('fade-enter-active'));
+
+      title.textContent = s.title;
+
+      // Sostituisci tutti i paragrafi tranne il titolo
+      const oldParas = Array.from(content.querySelectorAll('p'));
+      oldParas.forEach(p => p.remove());
+      const p = document.createElement('p');
+      p.className = 'lead';
+      p.textContent = s.body;
+      content.appendChild(p);
+
+      // Aggiorna lo stato ARIA dei pulsanti
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.setAttribute('aria-current', btn.dataset.target === key ? 'page' : 'false');
+      });
+
+      // Aggiorna hash per link diretto
+      history.replaceState(null, '', `#${key}`);
+    }
+
+    // Gestione click menu
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', () => renderSection(btn.dataset.target));
+    });
+
+    // Carica sezione da hash se presente
+    const initial = location.hash.replace('#','') || 'home';
+    renderSection(initial);
+
+    // Accessibilità: consenti cambio sezione con frecce
+    document.addEventListener('keydown', (e)=>{
+      const keys = Object.keys(SECTIONS);
+      const current = location.hash.replace('#','') || 'home';
+      const idx = keys.indexOf(current);
+      if(e.key === 'ArrowRight'){
+        const next = keys[(idx+1)%keys.length]; renderSection(next);
+      } else if(e.key === 'ArrowLeft'){
+        const prev = keys[(idx-1+keys.length)%keys.length]; renderSection(prev);
+      }
+    });
+  </script>
+</body>
+</html>
